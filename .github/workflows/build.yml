@@ -72,10 +72,10 @@ jobs:
         run: flutter pub get
 
       - name: 6. Compilar Android App Bundle (AAB para Google Play)
-        run: flutter build appbundle --release
+        run: flutter build appbundle --release --build-number=2 --build-name=1.0.1
 
       - name: 7. Compilar APK Release (Para teste direto no celular)
-        run: flutter build apk --release
+        run: flutter build apk --release --build-number=2 --build-name=1.0.1
 
       - name: 8. Salvar Chave Gerada como Artefato (Backup)
         uses: actions/upload-artifact@v4
