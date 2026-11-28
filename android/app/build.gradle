@@ -13,7 +13,6 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace "br.com.app.gpu2915750.gpu639f305430402029c93a06b5836634a0"
     compileSdk 34
-    ndkVersion flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -32,8 +31,8 @@ android {
         applicationId "br.com.app.gpu2915750.gpu639f305430402029c93a06b5836634a0"
         minSdk 21
         targetSdk 34
-        versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
+        versionCode 2
+        versionName "1.0.1"
         multiDexEnabled true
     }
 
@@ -42,20 +41,17 @@ android {
             if (keystorePropertiesFile.exists() && keystoreProperties['storeFile'] != null) {
                 keyAlias keystoreProperties['keyAlias']
                 keyPassword keystoreProperties['keyPassword']
-                storeFile file(keystoreProperties['storeFile'])
+                def rawPath = keystoreProperties['storeFile']
+                def keyFile = file(rawPath).exists() ? file(rawPath) : (file("release.jks").exists() ? file("release.jks") : rootProject.file(rawPath))
+                storeFile keyFile
                 storePassword keystoreProperties['storePassword']
-            } else if (System.getenv("KEYSTORE_PATH") != null && file(System.getenv("KEYSTORE_PATH")).exists()) {
-                keyAlias System.getenv("KEY_ALIAS") ?: "valadares"
-                keyPassword System.getenv("KEY_PASSWORD") ?: "valadares123"
-                storeFile file(System.getenv("KEYSTORE_PATH"))
-                storePassword System.getenv("KEYSTORE_PASSWORD") ?: "valadares123"
             }
         }
     }
 
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists() || System.getenv("KEYSTORE_PATH") != null) {
+            if (keystorePropertiesFile.exists() && keystoreProperties['storeFile'] != null) {
                 signingConfig signingConfigs.release
             } else {
                 signingConfig signingConfigs.debug
