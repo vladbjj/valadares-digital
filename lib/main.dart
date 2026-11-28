@@ -73,7 +73,66 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  // Lista de Estabelecimentos com 5 imagens, sobre, endereço e horários
+  // 1 Notícia, 1 Ponto Turístico e 1 Bairro em Destaque
+  final List<Map<String, dynamic>> _cityHighlights = [
+    {
+      'type': 'NOTÍCIA',
+      'typeColor': Colors.blue.shade700,
+      'title': 'Campeonato Internacional de Voo Livre no Pico da Ibituruna',
+      'date': 'Atualizado hoje • Esportes e Turismo',
+      'summary':
+          'Governador Valadares volta a ser o centro mundial do voo livre. Pilotos de mais de 15 países colorem os céus da cidade nesta semana.',
+      'image':
+          'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=800&q=80',
+      'fullText':
+          'Governador Valadares, conhecida mundialmente como a Capital Mundial do Voo Livre, sedia nesta semana mais uma edição épica do campeonato de parapente e asa-delta.\n\n'
+          'As térmicas perfeitas da região proporcionam voos de longa distância que encantam atletas e turistas. A rampa do Pico da Ibituruna conta com estrutura renovada para receber o público, área de alimentação e ponto de observação privilegiado.\n\n'
+          'O evento movimenta a rede hoteleira, restaurantes e o comércio local de toda a região do Vale do Rio Doce.',
+      'location': 'Pico da Ibituruna, Gov. Valadares - MG',
+      'hasMap': true,
+    },
+    {
+      'type': 'PONTO TURÍSTICO',
+      'typeColor': Colors.orange.shade800,
+      'title': 'Pico da Ibituruna: 1.123m de Altitude e Vista Panorâmica',
+      'date': 'Cartão-Postal Oficial de Valadares',
+      'summary':
+          'A imponente montanha de pedra negra que domina o horizonte de Valadares. Conheça as rampas de voo, a capela e o mirante 360º.',
+      'image':
+          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80',
+      'fullText':
+          'O Pico da Ibituruna é o maior símbolo de Governador Valadares. Elevando-se a 1.123 metros acima do nível do mar, a formação rochosa de granito atrai aventureiros, praticantes de trekking e turistas em busca de um pôr do sol inesquecível.\n\n'
+          'No topo do Ibituruna, os visitantes encontram:\n'
+          '• Rampas Sul e Norte de decolagem de voo livre;\n'
+          '• Capela de Nossa Senhora das Graças;\n'
+          '• Mirantes com vista panorâmica do Rio Doce e de toda a malha urbana;\n'
+          '• Quiosques com lanches, água de coco e artesanato local.\n\n'
+          'Dica: O acesso é feito por estrada asfaltada e pavimentada, acessível para carros, motos e ciclistas.',
+      'location': 'Pico da Ibituruna, Gov. Valadares - MG',
+      'hasMap': true,
+    },
+    {
+      'type': 'BAIRRO EM DESTAQUE',
+      'typeColor': Colors.teal.shade700,
+      'title': 'Ilha dos Araújos: Lazer, Esportes e Gastronomia à Beira do Rio Doce',
+      'date': 'Bairro Nobre e Ponto de Encontro',
+      'summary':
+          'Cercada pelo Rio Doce, a Ilha possui um circuito de calçadão de 4,5 km para caminhadas, ciclovia arborizada e os melhores bistrôs da cidade.',
+      'image':
+          'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=800&q=80',
+      'fullText':
+          'A Ilha dos Araújos é um dos bairros mais charmosos e procurados de Governador Valadares. Totalmente cercada pelas águas do Rio Doce e conectada à cidade por duas pontes, a Ilha oferece uma atmosfera única de tranquilidade e lazer.\n\n'
+          'Principais atrativos da Ilha dos Araújos:\n'
+          '• Calçadão de 4,5 km: diariamente centenas de pessoas praticam corridas, caminhadas e pedaladas com vista para o Ibituruna;\n'
+          '• Polo Gastronômico: bares aconchegantes, pizzarias gourmet, cafeterias e sorveterias tradicionais;\n'
+          '• Arborização e Praças: ruas planas, seguras e bem iluminadas, perfeitas para passeios em família e com pets;\n'
+          '• Vida Comunitária: comércio próprio completo com padarias artesanais, academias e estúdios.',
+      'location': 'Ilha dos Araújos, Gov. Valadares - MG',
+      'hasMap': true,
+    },
+  ];
+
+  // Lista dos 5 Anúncios Comerciais Destaques
   final List<Map<String, dynamic>> _businesses = [
     {
       'name': 'Pizzaria & Forneria Ibituruna',
@@ -181,6 +240,15 @@ class _HomePageState extends State<HomePage> {
       ],
     },
   ];
+
+  void _openHighlightDetail(Map<String, dynamic> item) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => HighlightDetailPage(item: item),
+      ),
+    );
+  }
 
   void _openBusinessDetails(Map<String, dynamic> business) {
     Navigator.push(
@@ -335,7 +403,167 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
+
+          // DESTAQUES DE VALADARES
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.star, color: ValadaresDigitalApp.yellowAccent, size: 22),
+                    SizedBox(width: 6),
+                    Text(
+                      'Destaques de Valadares',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: ValadaresDigitalApp.purpleDark,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  'Toque para ler',
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          SizedBox(
+            height: 250,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              itemCount: _cityHighlights.length,
+              itemBuilder: (context, idx) {
+                final item = _cityHighlights[idx];
+                return Container(
+                  width: 290,
+                  margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  child: InkWell(
+                    onTap: () => _openHighlightDetail(item),
+                    borderRadius: BorderRadius.circular(16),
+                    child: Card(
+                      elevation: 2,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: Colors.grey.shade200),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ClipRRect(
+                            borderRadius: const BorderRadius.only(
+                              topLeft: Radius.circular(16),
+                              topRight: Radius.circular(16),
+                            ),
+                            child: Stack(
+                              children: [
+                                Image.network(
+                                  item['image'] as String,
+                                  height: 125,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) => Container(
+                                    height: 125,
+                                    color: Colors.grey.shade300,
+                                    child: const Icon(Icons.image, size: 40, color: Colors.grey),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 10,
+                                  left: 10,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: item['typeColor'] as Color,
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      item['type'] as String,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: 0.5,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item['title'] as String,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                    height: 1.25,
+                                    color: ValadaresDigitalApp.purpleDark,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  item['summary'] as String,
+                                  style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 18),
+
+          // GUIA COMERCIAL & EMPRESAS
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.storefront, color: ValadaresDigitalApp.purpleBg, size: 22),
+                    SizedBox(width: 6),
+                    Text(
+                      'Guia Comercial & Empresas',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: ValadaresDigitalApp.purpleDark,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  '(${filtered.length})',
+                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.grey),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -362,28 +590,8 @@ class _HomePageState extends State<HomePage> {
               }).toList(),
             ),
           ),
-          const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Estabelecimentos (${filtered.length})',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: ValadaresDigitalApp.purpleDark,
-                  ),
-                ),
-                const Text(
-                  'Toque no card para ver fotos',
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
+
           ListView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             shrinkWrap: true,
@@ -694,9 +902,165 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// PÁGINA DE DETALHES DO ESTABELECIMENTO (5 Fotos, Sobre e Mapa Como Chegar)
-// ---------------------------------------------------------------------------
+// TELA DETALHADA: NOTÍCIA, PONTO TURÍSTICO E BAIRRO
+class HighlightDetailPage extends StatelessWidget {
+  final Map<String, dynamic> item;
+
+  const HighlightDetailPage({super.key, required this.item});
+
+  Future<void> _openMap(String location, String title) async {
+    final query = Uri.encodeComponent('$title, $location');
+    final mapUrl = 'https://www.google.com/maps/search/?api=1&query=$query';
+    final uri = Uri.parse(mapUrl);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasMap = item['hasMap'] == true && item['location'] != null;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          item['type'] as String,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
+              children: [
+                Image.network(
+                  item['image'] as String,
+                  width: double.infinity,
+                  height: 240,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    height: 240,
+                    color: Colors.grey.shade300,
+                    child: const Icon(Icons.image, size: 60, color: Colors.grey),
+                  ),
+                ),
+                Positioned(
+                  top: 14,
+                  left: 14,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: item['typeColor'] as Color,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      item['type'] as String,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item['date'] as String,
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    item['title'] as String,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: ValadaresDigitalApp.purpleDark,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    item['fullText'] as String,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      color: Colors.black87,
+                      height: 1.55,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  if (hasMap) ...[
+                    Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(color: Colors.grey.shade300),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const CircleAvatar(
+                                  backgroundColor: ValadaresDigitalApp.purpleBg,
+                                  radius: 16,
+                                  child: Icon(Icons.location_on, color: ValadaresDigitalApp.yellowAccent, size: 18),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    item['location'] as String,
+                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              width: double.infinity,
+                              child: ElevatedButton.icon(
+                                onPressed: () => _openMap(item['location'] as String, item['title'] as String),
+                                icon: const Icon(Icons.directions, color: ValadaresDigitalApp.purpleDark),
+                                label: const Text(
+                                  'COMO CHEGAR NO LOCAL (GOOGLE MAPS)',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 12,
+                                    color: ValadaresDigitalApp.purpleDark,
+                                  ),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: ValadaresDigitalApp.yellowAccent,
+                                  padding: const EdgeInsets.symmetric(vertical: 11),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// TELA DETALHADA DO ANÚNCIO COMERCIAL
 class BusinessDetailPage extends StatefulWidget {
   final Map<String, dynamic> business;
 
@@ -750,7 +1114,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // CARROSSEL COM AS 5 IMAGENS
             Stack(
               children: [
                 SizedBox(
@@ -788,8 +1151,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                 ),
               ],
             ),
-
-            // Miniaturas das 5 fotos
             Container(
               height: 56,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -816,7 +1177,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                 }),
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.all(18),
               child: Column(
@@ -858,7 +1218,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                     ],
                   ),
                   const SizedBox(height: 12),
-
                   Text(
                     b['name'],
                     style: const TextStyle(
@@ -868,8 +1227,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
-
-                  // TEXTO SOBRE O ESTABELECIMENTO
                   const Text(
                     'Sobre o Estabelecimento',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -880,8 +1237,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                     style: const TextStyle(fontSize: 14, color: Colors.black87, height: 1.45),
                   ),
                   const SizedBox(height: 16),
-
-                  // HORÁRIO
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
@@ -912,14 +1267,11 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  // ENDEREÇO & BOTÃO COMO CHEGAR
                   const Text(
                     'Localização & Endereço',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-
                   Card(
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -959,8 +1311,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                             ],
                           ),
                           const SizedBox(height: 14),
-
-                          // BOTÃO COMO CHEGAR (GOOGLE MAPS)
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton.icon(
@@ -985,7 +1335,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 80),
                 ],
               ),
@@ -993,8 +1342,6 @@ class _BusinessDetailPageState extends State<BusinessDetailPage> {
           ],
         ),
       ),
-
-      // BARRA FIXA INFERIOR
       bottomNavigationBar: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
