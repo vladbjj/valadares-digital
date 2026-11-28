@@ -73,53 +73,123 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  // Lista de Estabelecimentos com 5 imagens, sobre, endereço e horários
   final List<Map<String, dynamic>> _businesses = [
     {
       'name': 'Pizzaria & Forneria Ibituruna',
       'category': 'Alimentação',
-      'desc': 'Pizzas artesanais, calzones e entrega rápida para toda GV.',
+      'desc': 'Pizzas artesanais ao forno a lenha, calzones e entrega rápida para toda GV.',
+      'about':
+          'A Pizzaria & Forneria Ibituruna é referência gastronômica em Governador Valadares. Trabalhamos com fermentação natural, ingredientes nobres e fornos a lenha tradicionais. Ambiente climatizado com espaço kids e delivery pontual em todos os bairros.',
+      'address': 'Av. Brasil, 2850 - Centro, Gov. Valadares - MG',
+      'hours': 'Terça a Domingo: 18h às 23h30',
       'phone': '33999990001',
       'displayPhone': '(33) 99999-0001',
       'rating': '4.9',
+      'reviews': '142 avaliações',
       'icon': Icons.local_pizza,
+      'images': [
+        'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80',
+        'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80',
+        'https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=800&q=80',
+        'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
+        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80',
+      ],
     },
     {
       'name': 'Supermercado Central GV',
       'category': 'Mercados',
-      'desc': 'Hortifruti fresco, carnes selecionadas e ofertas diárias.',
+      'desc': 'Hortifruti fresquinho da região, açougue com carnes nobres e ofertas diárias.',
+      'about':
+          'Com mais de 15 anos de tradição em Valadares, o Supermercado Central oferece a melhor seleção de produtos regionais e importados. Padaria própria com pães quentinhos a toda hora, adega completa e estacionamento coberto gratuito para clientes.',
+      'address': 'Rua Peçanha, 620 - Centro, Gov. Valadares - MG',
+      'hours': 'Segunda a Sábado: 07h às 21h • Domingo: 08h às 13h',
       'phone': '33999990002',
       'displayPhone': '(33) 3271-0002',
       'rating': '4.8',
+      'reviews': '98 avaliações',
       'icon': Icons.shopping_cart,
+      'images': [
+        'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80',
+        'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80',
+        'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=800&q=80',
+        'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?w=800&q=80',
+        'https://images.unsplash.com/photo-1506617420156-8e4536971650?w=800&q=80',
+      ],
     },
     {
       'name': 'Drogaria Plantão Valadares',
       'category': 'Saúde',
-      'desc': 'Medicamentos, perfumaria e tele-entrega até as 23h.',
+      'desc': 'Medicamentos com desconto, dermocosméticos e tele-entrega expressa.',
+      'about':
+          'Farmácia de plantão dedicada ao cuidado e saúde da sua família em Gov. Valadares. Ampla linha de medicamentos genéricos com descontos de até 70%, perfumaria, vacinas, testes rápidos e atendimento farmacêutico humanizado.',
+      'address': 'Av. Minas Gerais, 1420 - Nossa Senhora das Graças, Gov. Valadares - MG',
+      'hours': 'Aberto Todos os Dias: 07h às 23h30',
       'phone': '33999990003',
       'displayPhone': '(33) 99999-0003',
       'rating': '4.9',
+      'reviews': '210 avaliações',
       'icon': Icons.medication,
+      'images': [
+        'https://images.unsplash.com/photo-1586015555751-63bb77f4322a?w=800&q=80',
+        'https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&q=80',
+        'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&q=80',
+        'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&q=80',
+        'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80',
+      ],
     },
     {
       'name': 'Auto Mecânica Rio Doce',
       'category': 'Serviços',
-      'desc': 'Injeção eletrônica, suspensão, freios e socorro mecânico.',
+      'desc': 'Injeção eletrônica computadorizada, suspensão, freios e socorro 24h.',
+      'about':
+          'Centro automotivo multimarcas com equipe técnica qualificada e equipamentos de diagnóstico de última geração. Revisão preventiva, troca de óleo, alinhamento 3D, balanceamento e socorro mecânico em qualquer ponto da cidade.',
+      'address': 'Rua Marechal Floriano, 1890 - Esplanada, Gov. Valadares - MG',
+      'hours': 'Segunda a Sexta: 07h30 às 18h • Sábado: 08h às 12h',
       'phone': '33999990004',
       'displayPhone': '(33) 99999-0004',
       'rating': '4.7',
+      'reviews': '76 avaliações',
       'icon': Icons.car_repair,
+      'images': [
+        'https://images.unsplash.com/photo-1486006920555-c77dce18193b?w=800&q=80',
+        'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80',
+        'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80',
+        'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
+        'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800&q=80',
+      ],
     },
     {
       'name': 'Boutique Ilha Fashion',
       'category': 'Comércio',
-      'desc': 'Moda masculina, feminina e acessórios exclusivos.',
+      'desc': 'Moda masculina e feminina, calçados e acessórios das melhores marcas.',
+      'about':
+          'Localizada no charmoso bairro Ilha dos Araújos, a Ilha Fashion traz coleções atuais de moda casual, fitness e praia. Atendimento personalizado com consultoria de estilo e parcelamento em até 6x sem juros.',
+      'address': 'Rua 21, 340 - Ilha dos Araújos, Gov. Valadares - MG',
+      'hours': 'Segunda a Sexta: 09h às 19h • Sábado: 09h às 14h',
       'phone': '33999990005',
       'displayPhone': '(33) 99999-0005',
       'rating': '4.8',
+      'reviews': '115 avaliações',
       'icon': Icons.checkroom,
+      'images': [
+        'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80',
+        'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&q=80',
+        'https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80',
+        'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800&q=80',
+        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80',
+      ],
     },
   ];
+
+  void _openBusinessDetails(Map<String, dynamic> business) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => BusinessDetailPage(business: business),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -177,8 +247,8 @@ class _HomePageState extends State<HomePage> {
             label: 'Telefones Úteis',
           ),
           NavigationDestination(
-            icon: Icon(Icons.info_outline),
-            selectedIcon: Icon(Icons.info, color: ValadaresDigitalApp.purpleBg),
+            icon: Icon(Icons.campaign_outlined),
+            selectedIcon: Icon(Icons.campaign, color: ValadaresDigitalApp.purpleBg),
             label: 'Anunciar',
           ),
         ],
@@ -215,30 +285,23 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               children: [
                 Container(
-                  width: 72,
-                  height: 72,
+                  width: 68,
+                  height: 68,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: ValadaresDigitalApp.yellowAccent, width: 4),
+                    border: Border.all(color: ValadaresDigitalApp.yellowAccent, width: 3.5),
                     color: ValadaresDigitalApp.purpleBg,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      )
-                    ],
                   ),
                   child: const Center(
-                    child: Icon(Icons.location_on, color: ValadaresDigitalApp.yellowAccent, size: 38),
+                    child: Icon(Icons.location_on, color: ValadaresDigitalApp.yellowAccent, size: 36),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 const Text(
                   'Guia Comercial',
                   style: TextStyle(
                     color: ValadaresDigitalApp.yellowAccent,
-                    fontSize: 16,
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1,
                   ),
@@ -299,118 +362,187 @@ class _HomePageState extends State<HomePage> {
               }).toList(),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              'Empresas & Destaques (${filtered.length})',
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: ValadaresDigitalApp.purpleDark,
-              ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Estabelecimentos (${filtered.length})',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: ValadaresDigitalApp.purpleDark,
+                  ),
+                ),
+                const Text(
+                  'Toque no card para ver fotos',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: filtered.length,
             itemBuilder: (context, index) {
               final item = filtered[index];
-              return Card(
-                elevation: 1,
-                margin: const EdgeInsets.only(bottom: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  side: BorderSide(color: Colors.grey.shade200),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
+              return InkWell(
+                onTap: () => _openBusinessDetails(item),
+                borderRadius: BorderRadius.circular(16),
+                child: Card(
+                  elevation: 1,
+                  margin: const EdgeInsets.only(bottom: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: Colors.grey.shade200),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CircleAvatar(
-                            backgroundColor: ValadaresDigitalApp.yellowLight,
-                            radius: 22,
-                            child: Icon(item['icon'], color: ValadaresDigitalApp.purpleBg, size: 24),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  item['name'],
-                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                      ClipRRect(
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(16),
+                          topRight: Radius.circular(16),
+                        ),
+                        child: Stack(
+                          children: [
+                            Image.network(
+                              (item['images'] as List<String>)[0],
+                              height: 140,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) => Container(
+                                height: 140,
+                                color: ValadaresDigitalApp.purpleBg.withOpacity(0.1),
+                                child: const Center(
+                                  child: Icon(Icons.store, size: 50, color: ValadaresDigitalApp.purpleBg),
                                 ),
-                                const SizedBox(height: 2),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                  decoration: BoxDecoration(
-                                    color: ValadaresDigitalApp.purpleBg.withOpacity(0.08),
-                                    borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            Positioned(
+                              top: 10,
+                              right: 10,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.7),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.photo_library, color: Colors.white, size: 14),
+                                    SizedBox(width: 4),
+                                    Text('5 Fotos', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              bottom: 10,
+                              left: 10,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: ValadaresDigitalApp.yellowAccent,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  item['category'],
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                    color: ValadaresDigitalApp.purpleDark,
                                   ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
                                   child: Text(
-                                    item['category'],
-                                    style: const TextStyle(
-                                      fontSize: 11,
-                                      color: ValadaresDigitalApp.purpleBg,
-                                      fontWeight: FontWeight.w600,
+                                    item['name'],
+                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    const Icon(Icons.star, color: Colors.amber, size: 16),
+                                    const SizedBox(width: 2),
+                                    Text(
+                                      item['rating'],
+                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item['desc'],
+                              style: TextStyle(color: Colors.grey.shade700, fontSize: 13),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                const Icon(Icons.location_on_outlined, size: 14, color: Colors.grey),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: Text(
+                                    item['address'],
+                                    style: const TextStyle(color: Colors.grey, fontSize: 12),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const Divider(height: 20),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    onPressed: () => _callPhone(item['phone']),
+                                    icon: const Icon(Icons.phone, size: 16),
+                                    label: const Text('Ligar', style: TextStyle(fontSize: 13)),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: ValadaresDigitalApp.purpleBg,
+                                      side: const BorderSide(color: ValadaresDigitalApp.purpleBg),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: ElevatedButton.icon(
+                                    onPressed: () => _openWhatsApp(item['phone'], item['name']),
+                                    icon: const Icon(Icons.chat, size: 16),
+                                    label: const Text('WhatsApp', style: TextStyle(fontSize: 13)),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color(0xFF25D366),
+                                      foregroundColor: Colors.white,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          Row(
-                            children: [
-                              const Icon(Icons.star, color: Colors.amber, size: 16),
-                              const SizedBox(width: 2),
-                              Text(
-                                item['rating'],
-                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        item['desc'],
-                        style: const TextStyle(color: Colors.black87, fontSize: 13),
-                      ),
-                      const Divider(height: 20),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () => _callPhone(item['phone']),
-                              icon: const Icon(Icons.phone, size: 16),
-                              label: const Text('Ligar', style: TextStyle(fontSize: 13)),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: ValadaresDigitalApp.purpleBg,
-                                side: const BorderSide(color: ValadaresDigitalApp.purpleBg),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: ElevatedButton.icon(
-                              onPressed: () => _openWhatsApp(item['phone'], item['name']),
-                              icon: const Icon(Icons.chat, size: 16),
-                              label: const Text('WhatsApp', style: TextStyle(fontSize: 13)),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF25D366),
-                                foregroundColor: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -557,6 +689,355 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 4),
           const Text('Versão 1.0.1 • Governador Valadares - MG', style: TextStyle(color: Colors.grey, fontSize: 12)),
         ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PÁGINA DE DETALHES DO ESTABELECIMENTO (5 Fotos, Sobre e Mapa Como Chegar)
+// ---------------------------------------------------------------------------
+class BusinessDetailPage extends StatefulWidget {
+  final Map<String, dynamic> business;
+
+  const BusinessDetailPage({super.key, required this.business});
+
+  @override
+  State<BusinessDetailPage> createState() => _BusinessDetailPageState();
+}
+
+class _BusinessDetailPageState extends State<BusinessDetailPage> {
+  int _currentImageIndex = 0;
+
+  Future<void> _openMaps(String address, String name) async {
+    final query = Uri.encodeComponent('$name, $address');
+    final mapUrl = 'https://www.google.com/maps/search/?api=1&query=$query';
+    final uri = Uri.parse(mapUrl);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  Future<void> _openWhatsApp(String phone, String businessName) async {
+    final message = Uri.encodeComponent('Olá! Vi o anúncio da $businessName no aplicativo Valadares Digital.');
+    final url = 'https://wa.me/55$phone?text=$message';
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  Future<void> _callPhone(String phone) async {
+    final uri = Uri.parse('tel:$phone');
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final b = widget.business;
+    final List<String> images = List<String>.from(b['images'] ?? []);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          b['name'],
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // CARROSSEL COM AS 5 IMAGENS
+            Stack(
+              children: [
+                SizedBox(
+                  height: 250,
+                  child: PageView.builder(
+                    itemCount: images.length,
+                    onPageChanged: (idx) => setState(() => _currentImageIndex = idx),
+                    itemBuilder: (context, idx) {
+                      return Image.network(
+                        images[idx],
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          color: Colors.grey.shade300,
+                          child: const Icon(Icons.broken_image, size: 50, color: Colors.grey),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                Positioned(
+                  bottom: 12,
+                  right: 12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      '${_currentImageIndex + 1} / ${images.length} fotos',
+                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            // Miniaturas das 5 fotos
+            Container(
+              height: 56,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              color: Colors.grey.shade100,
+              child: Row(
+                children: List.generate(images.length, (idx) {
+                  final isSelected = _currentImageIndex == idx;
+                  return Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: isSelected ? ValadaresDigitalApp.purpleBg : Colors.transparent,
+                          width: 2.5,
+                        ),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: Image.network(images[idx], fit: BoxFit.cover),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: ValadaresDigitalApp.yellowAccent,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          b['category'],
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: ValadaresDigitalApp.purpleDark,
+                          ),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          const Icon(Icons.star, color: Colors.amber, size: 18),
+                          const SizedBox(width: 4),
+                          Text(
+                            b['rating'],
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '(${b['reviews'] ?? ''})',
+                            style: const TextStyle(color: Colors.grey, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+
+                  Text(
+                    b['name'],
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: ValadaresDigitalApp.purpleDark,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // TEXTO SOBRE O ESTABELECIMENTO
+                  const Text(
+                    'Sobre o Estabelecimento',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    b['about'] ?? b['desc'],
+                    style: const TextStyle(fontSize: 14, color: Colors.black87, height: 1.45),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // HORÁRIO
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: ValadaresDigitalApp.yellowLight.withOpacity(0.5),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: ValadaresDigitalApp.yellowAccent.withOpacity(0.5)),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.access_time, color: ValadaresDigitalApp.purpleDark, size: 20),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Horário de Atendimento',
+                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: ValadaresDigitalApp.purpleDark),
+                              ),
+                              Text(
+                                b['hours'] ?? 'Consulte por telefone',
+                                style: const TextStyle(fontSize: 13, color: Colors.black87),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // ENDEREÇO & BOTÃO COMO CHEGAR
+                  const Text(
+                    'Localização & Endereço',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+
+                  Card(
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(color: Colors.grey.shade300),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const CircleAvatar(
+                                backgroundColor: ValadaresDigitalApp.purpleBg,
+                                radius: 18,
+                                child: Icon(Icons.location_on, color: ValadaresDigitalApp.yellowAccent, size: 20),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      b['address'],
+                                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    const Text(
+                                      'Governador Valadares - MG',
+                                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+
+                          // BOTÃO COMO CHEGAR (GOOGLE MAPS)
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: () => _openMaps(b['address'], b['name']),
+                              icon: const Icon(Icons.directions, color: ValadaresDigitalApp.purpleDark),
+                              label: const Text(
+                                'COMO CHEGAR (ABRIR NO MAPA)',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13,
+                                  color: ValadaresDigitalApp.purpleDark,
+                                ),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: ValadaresDigitalApp.yellowAccent,
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 80),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+
+      // BARRA FIXA INFERIOR
+      bottomNavigationBar: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 10,
+              offset: const Offset(0, -3),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => _callPhone(b['phone']),
+                icon: const Icon(Icons.phone),
+                label: const Text('LIGAR'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: ValadaresDigitalApp.purpleBg,
+                  side: const BorderSide(color: ValadaresDigitalApp.purpleBg, width: 1.5),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 2,
+              child: ElevatedButton.icon(
+                onPressed: () => _openWhatsApp(b['phone'], b['name']),
+                icon: const Icon(Icons.chat),
+                label: const Text('WHATSAPP'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF25D366),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
