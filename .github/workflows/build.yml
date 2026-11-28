@@ -5,7 +5,7 @@ on:
     branches: [ "main", "master" ]
   pull_request:
     branches: [ "main", "master" ]
-  workflow_dispatch: # Permite disparar manualmente pelo botão "Run workflow" no GitHub
+  workflow_dispatch:
 
 jobs:
   build:
@@ -58,7 +58,6 @@ jobs:
             STORE_PASS="Valadares@2024Secure"
           fi
 
-          # Grava key.properties para o Gradle ler sem qualquer falha
           cat <<EOF > android/key.properties
           storePassword=$STORE_PASS
           keyPassword=$KEY_PASS
@@ -68,30 +67,47 @@ jobs:
 
           echo "Chave configurada com sucesso em android/key.properties"
 
-      - name: 5. Instalar dependências Flutter
+      - name: 5. Gerar Ícones Oficiais do App (todas as resoluções)
+        run: |
+          ICON_SRC=$(find . -maxdepth 2 \( -name "icon.png" -o -name "icon.jpg" -o -name "icon.jpeg" -o -name "logo.png" -o -name "logo.jpg" \) | head -n 1)
+          if [ -n "$ICON_SRC" ] && [ -f "$ICON_SRC" ]; then
+            echo "-> Gerando icones oficiais a partir de $ICON_SRC..."
+            sudo apt-get update -y && sudo apt-get install -y imagemagick
+            for item in "mipmap-mdpi:48x48" "mipmap-hdpi:72x72" "mipmap-xhdpi:96x96" "mipmap-xxhdpi:144x144" "mipmap-xxxhdpi:192x192"; do
+              folder="android/app/src/main/res/${item%%:*}"
+              size="${item##*:}"
+              mkdir -p "$folder"
+              convert "$ICON_SRC" -resize "$size" "$folder/ic_launcher.png"
+            done
+            echo "Icones gerados com sucesso em todas as resolucoes!"
+          else
+            echo "Nenhuma imagem customizada encontrada na raiz."
+          fi
+
+      - name: 6. Instalar dependências Flutter
         run: flutter pub get
 
-      - name: 6. Compilar Android App Bundle (AAB para Google Play)
+      - name: 7. Compilar Android App Bundle (AAB para Google Play)
         run: flutter build appbundle --release --build-number=2 --build-name=1.0.1
 
-      - name: 7. Compilar APK Release (Para teste direto no celular)
+      - name: 8. Compilar APK Release (Para teste direto no celular)
         run: flutter build apk --release --build-number=2 --build-name=1.0.1
 
-      - name: 8. Salvar Chave Gerada como Artefato (Backup)
+      - name: 9. Salvar Chave Gerada como Artefato (Backup)
         uses: actions/upload-artifact@v4
         with:
           name: keystore-release-backup
           path: android/app/release.jks
           retention-days: 90
 
-      - name: 9. Disponibilizar AAB (Google Play Store)
+      - name: 10. Disponibilizar AAB (Google Play Store)
         uses: actions/upload-artifact@v4
         with:
           name: Valadares-Digital-Release-AAB
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
 
-      - name: 10. Disponibilizar APK (Instalação Direta)
+      - name: 11. Disponibilizar APK (Instalação Direta)
         uses: actions/upload-artifact@v4
         with:
           name: Valadares-Digital-Release-APK
