@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await MobileAds.instance.initialize();
   runApp(const ValadaresDigitalApp());
 }
 
@@ -49,6 +52,41 @@ class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
   String _selectedCategory = 'Todos';
   String _searchQuery = '';
+
+  // Configuração do Banner do AdMob
+  BannerAd? _bannerAd;
+  bool _isBannerAdLoaded = false;
+  final String _adUnitId = 'ca-app-pub-3016178863457047/9339305449';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBannerAd();
+  }
+
+  void _loadBannerAd() {
+    _bannerAd = BannerAd(
+      adUnitId: _adUnitId,
+      request: const AdRequest(),
+      size: AdSize.banner,
+      listener: BannerAdListener(
+        onAdLoaded: (ad) {
+          setState(() {
+            _isBannerAdLoaded = true;
+          });
+        },
+        onAdFailedToLoad: (ad, err) {
+          ad.dispose();
+        },
+      ),
+    )..load();
+  }
+
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    super.dispose();
+  }
 
   Future<void> _openWhatsApp(String phone, String businessName) async {
     final message = Uri.encodeComponent('Olá! Vi o anúncio da $businessName no aplicativo Valadares Digital.');
@@ -299,25 +337,42 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
       body: screens[_currentIndex],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: (idx) => setState(() => _currentIndex = idx),
-        indicatorColor: ValadaresDigitalApp.yellowAccent,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.storefront_outlined),
-            selectedIcon: Icon(Icons.storefront, color: ValadaresDigitalApp.purpleBg),
-            label: 'Guia Comercial',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.phone_in_talk_outlined),
-            selectedIcon: Icon(Icons.phone_in_talk, color: ValadaresDigitalApp.purpleBg),
-            label: 'Telefones Úteis',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.campaign_outlined),
-            selectedIcon: Icon(Icons.campaign, color: ValadaresDigitalApp.purpleBg),
-            label: 'Anunciar',
+
+      // BARRA INFERIOR COM BANNER DO ADMOB EMBUTIDO
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Exibe o Banner do AdMob se carregado
+          if (_isBannerAdLoaded && _bannerAd != null)
+            Container(
+              color: Colors.white,
+              width: _bannerAd!.size.width.toDouble(),
+              height: _bannerAd!.size.height.toDouble(),
+              alignment: Alignment.center,
+              child: AdWidget(ad: _bannerAd!),
+            ),
+
+          NavigationBar(
+            selectedIndex: _currentIndex,
+            onDestinationSelected: (idx) => setState(() => _currentIndex = idx),
+            indicatorColor: ValadaresDigitalApp.yellowAccent,
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.storefront_outlined),
+                selectedIcon: Icon(Icons.storefront, color: ValadaresDigitalApp.purpleBg),
+                label: 'Guia Comercial',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.phone_in_talk_outlined),
+                selectedIcon: Icon(Icons.phone_in_talk, color: ValadaresDigitalApp.purpleBg),
+                label: 'Telefones Úteis',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.campaign_outlined),
+                selectedIcon: Icon(Icons.campaign, color: ValadaresDigitalApp.purpleBg),
+                label: 'Anunciar',
+              ),
+            ],
           ),
         ],
       ),
