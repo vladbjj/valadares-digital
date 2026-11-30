@@ -29,7 +29,7 @@ android {
 
     defaultConfig {
         applicationId "br.com.app.gpu2915750.gpu639f305430402029c93a06b5836634a0"
-        minSdk 21
+        minSdk 24
         targetSdk 34
         versionCode 2
         versionName "1.0.1"
