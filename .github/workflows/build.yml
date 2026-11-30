@@ -31,41 +31,31 @@ jobs:
           cache: true
 
       - name: 4. Configurar Chave Fixa de Release (Keystore)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          mkdir -p android/app
-          KEYSTORE_FILE="android/app/release.jks"
-          
-          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-            echo "-> Usando chave de assinatura fornecida nos Secrets..."
-            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > "$KEYSTORE_FILE"
-            KEY_ALIAS="${{ secrets.KEY_ALIAS }}"
-            KEY_PASS="${{ secrets.KEY_PASSWORD }}"
-            STORE_PASS="${{ secrets.KEYSTORE_PASSWORD }}"
-          else
-            echo "-> Gerando chave fixa de release de alta segurança..."
-            keytool -genkey -v \
-              -keystore "$KEYSTORE_FILE" \
-              -alias valadares \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -storepass "Valadares@2024Secure" \
-              -keypass "Valadares@2024Secure" \
-              -dname "CN=Valadares Digital, OU=Mobile, O=Valadares, L=Governador Valadares, ST=Minas Gerais, C=BR"
-            
-            KEY_ALIAS="valadares"
-            KEY_PASS="Valadares@2024Secure"
-            STORE_PASS="Valadares@2024Secure"
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "ERRO: Um ou mais secrets de assinatura estao vazios (KEYSTORE_BASE64, KEY_ALIAS, KEY_PASSWORD, KEYSTORE_PASSWORD)."
+            exit 1
           fi
 
+          mkdir -p android/app
+          KEYSTORE_FILE="android/app/release.jks"
+
+          echo "-> Decodificando chave fixa de release..."
+          echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KEYSTORE_FILE"
+
           cat <<EOF > android/key.properties
-          storePassword=$STORE_PASS
-          keyPassword=$KEY_PASS
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
           keyAlias=$KEY_ALIAS
           storeFile=release.jks
           EOF
 
-          echo "Chave configurada com sucesso em android/key.properties"
+          echo "Chave fixa configurada com sucesso em android/key.properties"
 
       - name: 5. Gerar Ícones Oficiais do App (todas as resoluções)
         run: |
@@ -93,21 +83,14 @@ jobs:
       - name: 8. Compilar APK Release (Para teste direto no celular)
         run: flutter build apk --release --build-number=2 --build-name=1.0.1
 
-      - name: 9. Salvar Chave Gerada como Artefato (Backup)
-        uses: actions/upload-artifact@v4
-        with:
-          name: keystore-release-backup
-          path: android/app/release.jks
-          retention-days: 90
-
-      - name: 10. Disponibilizar AAB (Google Play Store)
+      - name: 9. Disponibilizar AAB (Google Play Store)
         uses: actions/upload-artifact@v4
         with:
           name: Valadares-Digital-Release-AAB
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
 
-      - name: 11. Disponibilizar APK (Instalação Direta)
+      - name: 10. Disponibilizar APK (Instalação Direta)
         uses: actions/upload-artifact@v4
         with:
           name: Valadares-Digital-Release-APK
