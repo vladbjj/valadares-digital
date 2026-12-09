@@ -65,7 +65,7 @@ jobs:
           channel: 'stable'
           cache: true
 
-            - name: 3.1. Garantir Gradle 9.5.0 compatível com Flutter 3.50+ e AGP 9.3.1
+      - name: 3.1. Garantir Gradle 9.5.0 compatível com Flutter 3.50+ e AGP 9.3.1
         run: |
           mkdir -p android/gradle/wrapper
           cat <<'EOF' > android/gradle/wrapper/gradle-wrapper.properties
@@ -80,7 +80,6 @@ jobs:
         run: |
           mkdir -p android/app
           KEYSTORE_FILE="android/app/release.jks"
-          
           if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
             echo "-> Usando chave de assinatura fornecida nos Secrets..."
             echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > "$KEYSTORE_FILE"
@@ -98,19 +97,16 @@ jobs:
               -storepass "Valadares@2024Secure" \
               -keypass "Valadares@2024Secure" \
               -dname "CN=Valadares Digital, OU=Mobile, O=Valadares, L=Governador Valadares, ST=Minas Gerais, C=BR"
-            
             KEY_ALIAS="valadares"
             KEY_PASS="Valadares@2024Secure"
             STORE_PASS="Valadares@2024Secure"
           fi
-
           cat <<EOF > android/key.properties
           storePassword=$STORE_PASS
           keyPassword=$KEY_PASS
           keyAlias=$KEY_ALIAS
           storeFile=release.jks
           EOF
-
           echo "Chave configurada com sucesso em android/key.properties"
 
       - name: 5. Gerar Ícones Oficiais do App (todas as resoluções)
@@ -139,21 +135,21 @@ jobs:
       - name: 8. Compilar APK Release (Para teste direto no celular)
         run: flutter build apk --release --build-number=5 --build-name=1.0.5
 
-      - name: 8. Salvar Chave Gerada como Artefato (Backup)
+      - name: 9. Salvar Chave Gerada como Artefato (Backup)
         uses: actions/upload-artifact@v4
         with:
           name: keystore-release-backup
           path: android/app/release.jks
           retention-days: 90
 
-      - name: 9. Disponibilizar AAB (Google Play Store)
+      - name: 10. Disponibilizar AAB (Google Play Store)
         uses: actions/upload-artifact@v4
         with:
           name: Valadares-Digital-Release-AAB
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
 
-      - name: 10. Disponibilizar APK (Instalação Direta)
+      - name: 11. Disponibilizar APK (Instalação Direta)
         uses: actions/upload-artifact@v4
         with:
           name: Valadares-Digital-Release-APK
