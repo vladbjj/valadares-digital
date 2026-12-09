@@ -65,7 +65,7 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: 3.1. Garantir Gradle 8.11.1 compatível com API 36
+            - name: 3.1. Garantir Gradle 9.5.0 compatível com Flutter 3.50+ e AGP 9.3.1
         run: |
           mkdir -p android/gradle/wrapper
           cat <<'EOF' > android/gradle/wrapper/gradle-wrapper.properties
@@ -73,7 +73,7 @@ jobs:
           distributionPath=wrapper/dists
           zipStoreBase=GRADLE_USER_HOME
           zipStorePath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-all.zip
+          distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-all.zip
           EOF
 
       - name: 4. Configurar Chave Fixa de Release (Keystore)
