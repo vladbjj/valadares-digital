@@ -11,7 +11,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "br.com.app.gpu2915750.gpu639f305430402029c93a06b5836634a0"
+    namespace "com.valadaresdigital.app"
     compileSdk 36
     ndkVersion flutter.ndkVersion
 
@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "br.com.app.gpu2915750.gpu639f305430402029c93a06b5836634a0"
+        applicationId "com.valadaresdigital.app"
         minSdk 24
         targetSdk 36
         versionCode 5
