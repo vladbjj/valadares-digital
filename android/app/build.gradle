@@ -11,9 +11,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.valadaresdigital.app"
+    namespace "br.com.app.gpu2915750.gpu639f305430402029c93a06b5836634a0"
     compileSdk 36
-    ndkVersion "27.0.12077973"
+    ndkVersion flutter.ndkVersion
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -28,12 +29,18 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.valadaresdigital.app"
+        applicationId "br.com.app.gpu2915750.gpu639f305430402029c93a06b5836634a0"
         minSdk 24
         targetSdk 36
-        versionCode 4
-        versionName "1.0.4"
+        versionCode 5
+        versionName "1.0.5"
         multiDexEnabled true
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging false
+        }
     }
 
     signingConfigs {
